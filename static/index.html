@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Offline Bingo (WebSocket)</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2"/>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>📱 Offline Bingo</h1>
+      <div class="pill" id="pill">Disconnected</div>
+    </div>
+
+    <div class="card" id="home">
+      <div class="row">
+        <div class="col">
+          <h2>Host</h2>
+          <p class="muted">Create a room code, then call numbers. Share code to players on the same Wi‑Fi.</p>
+          <button class="btn primary" id="btnCreate">Create room</button>
+        </div>
+
+        <div class="col">
+          <h2>Join</h2>
+          <p class="muted">Enter room code to see called numbers and use your own card.</p>
+          <div class="join">
+            <input id="joinCode" inputmode="numeric" placeholder="6-digit code"/>
+            <button class="btn primary" id="btnJoin">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+      <p class="muted">Offline note: phones must be on the same network as the computer running this app.</p>
+    </div>
+
+    <div class="row" id="game" style="display:none;">
+      <div class="col">
+        <div class="card">
+          <div class="bar">
+            <div>
+              <div class="muted">Room</div>
+              <div class="code" id="roomCode">------</div>
+            </div>
+            <div class="barBtns">
+              <button class="btn ghost" id="btnCopy">Copy code</button>
+              <button class="btn danger" id="btnLeave">Leave</button>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <div class="muted">Last called</div>
+          <div class="big" id="lastCalled">—</div>
+
+          <div id="hostOnly" style="display:none;">
+            <div class="row">
+              <button class="btn primary" id="btnNext" style="flex:1">Call next</button>
+              <button class="btn ghost" id="btnReset" style="flex:1">Reset room</button>
+            </div>
+            <div class="join" style="margin-top:10px;">
+              <input id="manualCall" inputmode="numeric" placeholder="Call number (1–75)"/>
+              <button class="btn ghost" id="btnManual">Call</button>
+            </div>
+            <p class="muted" style="margin-top:10px;">Host controls only show on the host device.</p>
+          </div>
+
+          <div class="hr"></div>
+          <div class="muted" style="margin-bottom:8px;">Called numbers</div>
+          <div class="grid75" id="calledGrid"></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="bar">
+            <div>
+              <div class="title">Your Card</div>
+              <div class="muted">Tap to mark. Center is FREE.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="autoMark" checked/>
+              <span class="muted">Auto-mark called</span>
+            </label>
+          </div>
+
+          <div class="bingo" id="bingoGrid"></div>
+
+          <div class="hr"></div>
+          <div class="row">
+            <button class="btn ghost" id="btnNewCard" style="flex:1;">New card</button>
+            <button class="btn primary" id="btnCheck" style="flex:1;">Check BINGO</button>
+          </div>
+          <p class="muted" id="result" style="margin-top:10px;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
